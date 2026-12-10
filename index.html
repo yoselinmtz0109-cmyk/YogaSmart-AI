@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YogaSmart AI | Inteligencia Artificial</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header class="navbar">
+        <div class="logo">🌿 YogaSmart AI</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#reconocimiento">Reconocimiento</a>
+            <a href="#posturas">Posturas</a>
+            <a href="#informacion">Información</a>
+        </nav>
+    </header>
+
+    <!-- Presentación -->
+    <section class="hero" id="inicio">
+
+        <span class="etiqueta">INTELIGENCIA ARTIFICIAL</span>
+
+        <h1>Descubre el yoga con tecnología</h1>
+
+        <p>
+            Reconoce diferentes posturas de yoga mediante
+            inteligencia artificial y visión por computadora.
+        </p>
+
+        <a href="#reconocimiento" class="btn-principal">
+            Comenzar reconocimiento
+        </a>
+
+    </section>
+
+    <!-- Reconocimiento -->
+    <section class="reconocimiento" id="reconocimiento">
+
+        <h2>Reconocimiento inteligente</h2>
+
+        <p class="subtitulo">
+            Utiliza tu cámara o carga una imagen.
+        </p>
+
+        <div class="panel-principal">
+
+            <!-- Cámara -->
+            <div class="tarjeta panel-camara">
+
+                <h3>📷 Captura de imagen</h3>
+
+                <div id="webcam-container">
+
+                    <div id="mensaje-camara">
+                        <span>📷</span>
+                        <p>Cámara desactivada</p>
+                    </div>
+
+                    <img id="imagen-cargada" alt="Imagen seleccionada" hidden>
+
+                </div>
+
+                <div class="controles">
+
+                    <button id="btn-iniciar">
+                        Iniciar cámara
+                    </button>
+
+                    <button id="btn-detener" disabled>
+                        Detener cámara
+                    </button>
+
+                    <label for="archivo" class="btn-archivo">
+                        Subir imagen
+                    </label>
+
+                    <input type="file" id="archivo"
+                           accept="image/*" hidden>
+
+                </div>
+
+            </div>
+
+            <!-- Resultados -->
+            <div class="tarjeta panel-resultados">
+
+                <h3>🧠 Resultado del análisis</h3>
+
+                <p>Postura detectada</p>
+
+                <h2 id="postura-detectada">
+                    Sin detectar
+                </h2>
+
+                <div class="confianza">
+
+                    <p>Confianza del modelo</p>
+
+                    <span id="porcentaje">0%</span>
+
+                    <div class="barra">
+                        <div id="barra-progreso"></div>
+                    </div>
+
+                </div>
+
+                <!-- Semáforo digital -->
+                <div class="semaforo">
+
+                    <div class="luz" id="verde"></div>
+                    <div class="luz" id="amarillo"></div>
+                    <div class="luz" id="rojo"></div>
+
+                </div>
+
+                <p id="estado">
+                    Esperando una imagen
+                </p>
+
+                <div id="predicciones"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Posturas -->
+    <section class="posturas" id="posturas">
+
+        <h2>Posturas disponibles</h2>
+
+        <p class="subtitulo">
+            Conoce las posturas que reconoce nuestro modelo.
+        </p>
+
+        <div class="contenedor-posturas">
+
+            <article class="tarjeta-postura">
+                <img src="imagenes/montana.jpg"
+                     alt="Postura de montaña">
+
+                <h3>Montaña</h3>
+                <p>Tadasana</p>
+            </article>
+
+            <article class="tarjeta-postura">
+                <img src="imagenes/arbol.jpg"
+                     alt="Postura de árbol">
+
+                <h3>Árbol</h3>
+                <p>Vrksasana</p>
+            </article>
+
+            <article class="tarjeta-postura">
+                <img src="imagenes/guerrero.jpg"
+                     alt="Postura de guerrero II">
+
+                <h3>Guerrero II</h3>
+                <p>Virabhadrasana II</p>
+            </article>
+
+            <article class="tarjeta-postura">
+                <img src="imagenes/silla.jpg"
+                     alt="Postura de silla">
+
+                <h3>Silla</h3>
+                <p>Utkatasana</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Información -->
+    <section class="informacion" id="informacion">
+
+        <h2>Acerca del proyecto</h2>
+
+        <p>
+            YogaSmart AI es un proyecto académico desarrollado
+            mediante inteligencia artificial, utilizando un modelo
+            de reconocimiento de imágenes entrenado con Google
+            Teachable Machine.
+        </p>
+
+        <p>
+            Su objetivo es identificar diferentes posturas de yoga
+            y reconocer similitudes con las imágenes de referencia.
+        </p>
+
+        <p>
+            Los resultados son educativos y no sustituyen
+            la orientación de un instructor de yoga.
+        </p>
+
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+
+        <h3>🌿 YogaSmart AI</h3>
+
+        <p>Inteligencia artificial aplicada al reconocimiento de imágenes.</p>
+
+        <p>Universidad Politécnica del Estado de Guerrero</p>
+
+        <p>2026 | Proyecto académico</p>
+
+    </footer>
+
+    <!-- Bibliotecas de inteligencia artificial -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
